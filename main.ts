@@ -11,12 +11,12 @@ for(let id of f.readdirSync(I)){
 let cs={},fs=[];for(let l of f.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))if(l){let z=l.indexOf('\t'),r=l.slice(0,z),s=l.slice(z+1);if(s[0]==='='){cs[r]=parse(s.slice(1));fs.push(r)}else cs[r]=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(?:\.\d+)?$/.test(s)?+s:s}
 let done=new Set,st=[],cy=new Set;let visit=v=>{st.push(v);for(let w of cs[v][1])if(ar(cs[w])){let i=st.indexOf(w);if(i<0)done.has(w)||visit(w);else while(i<st.length)cy.add(st[i++])}done.add(v);st.pop()}
 for(let r of fs)if(!done.has(r))visit(r);
-function nu(x){if(er(x))return x;if(x==null)return 0;if(nn(x))return x;if(bb(x))return+x;if(ss(x)){let m=/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%)?$/i.exec(x.trim());return m?+m[1]/(m[2]?100:1):V}return V}
-function tx(x){if(er(x))return x;if(x==null)return'';if(bb(x))return x?'TRUE':'FALSE';if(nn(x))return''+ +x.toPrecision(15);return ss(x)?x:V}
-function bo(x){if(er(x))return x;if(x==null)return false;if(bb(x))return x;if(nn(x))return x!==0;if(ss(x))return /^true$/i.test(x)?true:/^false$/i.test(x)?false:V;return V}
-function ki(x){return nn(x)?0:ss(x)?1:bb(x)?2:-1}
-function cm(a,b){let z=[0,'',false];if(a==null)a=z[ki(b)]??0;if(b==null)b=z[ki(a)]??0;let x=ki(a),y=ki(b);if(x!==y)return x-y;if(x&1){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
-function get(r){if(cy.has(r))return X;let c=cs[r];if(!ar(c))return c??null;if(c.length<3)c[2]=val(c[0]);return c[2]}
+const nu=x=>{if(er(x))return x;if(x==null)return 0;if(nn(x))return x;if(bb(x))return+x;if(ss(x)){let m=/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%)?$/i.exec(x.trim());return m?+m[1]/(m[2]?100:1):V}return V}
+const tx=x=>{if(er(x))return x;if(x==null)return'';if(bb(x))return x?'TRUE':'FALSE';if(nn(x))return''+ +x.toPrecision(15);return ss(x)?x:V}
+const bo=x=>{if(er(x))return x;if(x==null)return false;if(bb(x))return x;if(nn(x))return x!==0;if(ss(x))return /^true$/i.test(x)?true:/^false$/i.test(x)?false:V;return V}
+const ki=x=>nn(x)?0:ss(x)?1:bb(x)?2:-1
+const cm=(a,b)=>{let z=[0,'',false];if(a==null)a=z[ki(b)]??0;if(b==null)b=z[ki(a)]??0;let x=ki(a),y=ki(b);if(x!==y)return x-y;if(x&1){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
+const get=r=>{if(cy.has(r))return X;let c=cs[r];if(!ar(c))return c??null;if(c.length<3)c[2]=val(c[0]);return c[2]}
 const ev=n=>{if(n[0]<4)return n[0]===0?n[1]:n[0]===1?get(n[1]):n[0]===2?{r:rg(n[1],n[2])}:M;
 if(n[0]===5||n[0]===6){let x=val(n[0]===5?n[1]:n[2]);if(er(x))return x;if(n[0]===6&&n[1]==='+')return x;x=nu(x);if(er(x))return x;return n[0]===5?x/100:n[1]==='-'?(x?-x:0):x}
 if(n[0]===7){let o=n[1],a=val(n[2]);if(er(a))return a;let b=val(n[3]);if(er(b))return b;if(o==='&'){let x=tx(a),y=tx(b);return er(x)?x:er(y)?y:x+y}if('<>='.includes(o[0])){let c=cm(a,b);return({'=':c===0,'<>':c!==0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0})[o]}let x=nu(a);if(er(x))return x;let y=nu(b);if(er(y))return y;if(o==='/'&&y===0||o==='^'&&!x&&!y)return o==='/'?D:N;if(o==='^'&&!x&&y<0)return D;let z=[x+y,x-y,x*y,x/y,x**y]['+-*/^'.indexOf(o)];return fin(z)?z||0:N}return call(n)}
