@@ -9,7 +9,7 @@ const C=s=>s.charCodeAt()-64,rg=(a,b)=>{let x=R.exec(a),y=R.exec(b),q=[];for(let
 const dm=t=>{let a=R.exec(t[1]),b=R.exec(t[0]===1?t[1]:t[2]);return[ab(+a[2]-+b[2])+1,ab(C(a[1])-C(b[1]))+1]}
 for(let id of f.readdirSync(I)){
 let cs={},fs=[];for(let l of f.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))if(l){let z=l.indexOf('\t'),r=l.slice(0,z),s=l.slice(z+1);if(s[0]==='='){cs[r]=parse(s.slice(1));fs.push(r)}else cs[r]=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(?:\.\d+)?$/.test(s)?+s:s}
-let done=new Set,st=[],cy=new Set;let visit=v=>{st.push(v);for(let w of cs[v][1])if(ar(cs[w])){let i=st.indexOf(w);if(i<0)done.has(w)||visit(w);else while(i<st.length)cy.add(st[i++])}done.add(v);st.pop()}
+let done=new Set,st=[],cy=new Set,visit=v=>{st.push(v);for(let w of cs[v][1])if(ar(cs[w])){let i=st.indexOf(w);if(i<0)done.has(w)||visit(w);else while(i<st.length)cy.add(st[i++])}done.add(v);st.pop()}
 for(let r of fs)if(!done.has(r))visit(r);
 const nu=x=>{if(er(x))return x;if(x==null)return 0;if(nn(x))return x;if(bb(x))return+x;if(ss(x)){let m=/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%)?$/i.exec(x.trim());return m?+m[1]/(m[2]?100:1):V}return V}
 const tx=x=>{if(er(x))return x;if(x==null)return'';if(bb(x))return x?'TRUE':'FALSE';if(nn(x))return''+ +x.toPrecision(15);return ss(x)?x:V}
