@@ -6,7 +6,7 @@ let atom=()=>{let v=T(),n;if(v[0]==='\0')n=[0,v.slice(1)];else if(!isNaN(v))n=[0
 let ex=m=>{let x;if(is('-')||is('+'))x=[6,T(),ex(6)];else x=atom();let pr={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5};while(p()&&(pr[p()]||0)>m){let o=T();x=[7,o,x,ex(pr[o])]}return x}
 let x=ex(0);return[x,d]}
 const C=s=>s.charCodeAt()-64,rg=(a,b)=>{let x=R.exec(a),y=R.exec(b),q=[];for(let r=mn(+x[2],+y[2]);r<=mx(+x[2],+y[2]);r++)for(let c=mn(C(x[1]),C(y[1]));c<=mx(C(x[1]),C(y[1]));c++)q.push(String.fromCharCode(c|64)+r);return q};
-const dm=t=>{let a=R.exec(t[1]),b=R.exec(t[0]===1?t[1]:t[2]);return[ab(+a[2]-+b[2])+1,ab(C(a[1])-C(b[1]))+1]}
+const dm=t=>{let a=R.exec(t[1]),b=R.exec(t[0]>1?t[2]:t[1]);return[ab(+a[2]-+b[2])+1,ab(C(a[1])-C(b[1]))+1]}
 for(let id of f.readdirSync(I)){
 let cs={},fs=[];for(let l of f.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n'))if(l){let z=l.indexOf('\t'),r=l.slice(0,z),s=l.slice(z+1);if(s[0]==='='){cs[r]=parse(s.slice(1));fs.push(r)}else cs[r]=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(?:\.\d+)?$/.test(s)?+s:s}
 let done=new Set,st=[],cy=new Set,visit=v=>{st.push(v);for(let w of cs[v][1])if(ar(cs[w])){let i=st.indexOf(w);if(i<0)done.has(w)||visit(w);else while(i<st.length)cy.add(st[i++])}done.add(v);st.pop()}
