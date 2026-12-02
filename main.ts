@@ -17,7 +17,7 @@ function bo(x){if(er(x))return x;if(x==null)return false;if(bb(x))return x;if(nn
 function ki(x){return nn(x)?0:ss(x)?1:bb(x)?2:-1}
 function cm(a,b){let z=[0,'',false];if(a==null)a=z[ki(b)]??0;if(b==null)b=z[ki(a)]??0;let x=ki(a),y=ki(b);if(x!==y)return x-y;if(x&1){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
 function get(r){if(cy.has(r))return X;let c=cs[r];if(!ar(c))return c??null;if(c.length<3)c[2]=val(c[0]);return c[2]}
-function ev(n){if(n[0]<4)return n[0]===0?n[1]:n[0]===1?get(n[1]):n[0]===2?{r:rg(n[1],n[2])}:M;
+const ev=n=>{if(n[0]<4)return n[0]===0?n[1]:n[0]===1?get(n[1]):n[0]===2?{r:rg(n[1],n[2])}:M;
 if(n[0]===5||n[0]===6){let x=val(n[0]===5?n[1]:n[2]);if(er(x))return x;if(n[0]===6&&n[1]==='+')return x;x=nu(x);if(er(x))return x;return n[0]===5?x/100:n[1]==='-'?(x?-x:0):x}
 if(n[0]===7){let o=n[1],a=val(n[2]);if(er(a))return a;let b=val(n[3]);if(er(b))return b;if(o==='&'){let x=tx(a),y=tx(b);return er(x)?x:er(y)?y:x+y}if('<>='.includes(o[0])){let c=cm(a,b);return({'=':c===0,'<>':c!==0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0})[o]}let x=nu(a);if(er(x))return x;let y=nu(b);if(er(y))return y;if(o==='/'&&y===0||o==='^'&&!x&&!y)return o==='/'?D:N;if(o==='^'&&!x&&y<0)return D;let z=[x+y,x-y,x*y,x/y,x**y]['+-*/^'.indexOf(o)];return fin(z)?z||0:N}return call(n)}
 const val=x=>(x=ev(x))?.r?V:x,int=x=>er(x=nu(val(x)))?x:tr(x);
