@@ -1,4 +1,4 @@
-import*as f from'node:fs'
+import f from'node:fs'
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output',er=x=>x?.[0]==='#',V='#VALUE!',N='#NUM!',D='#DIV/0!',Q='#REF!',A='#N/A',M='#NAME?',X='#CIRC!',J=/^\$?([A-Z])\$?(\d{1,3})$/,nn=x=>typeof x==='number',ss=x=>typeof x==='string',bb=x=>typeof x==='boolean',tr=Math.trunc,ab=Math.abs,utc=Date.UTC,fin=isFinite,mn=Math.min,mx=Math.max,C=s=>s.charCodeAt()-64;
 const cv=(x,k)=>{if(er(x))return x;if(x==null)return[0,'',false][k];if(k===1)return bb(x)?x?'TRUE':'FALSE':nn(x)?''+ +x.toPrecision(15):ss(x)?x:V;if(k===2)return bb(x)?x:nn(x)?!!x:ss(x)?/^true$/i.test(x)?true:/^false$/i.test(x)?false:V:V;if(nn(x)||bb(x))return+x;let m=ss(x)&&/^([+-]?\d*\.?\d+)(%)?$/.exec(x.trim());return m?+m[1]/(m[2]?100:1):V}
 const ki=x=>nn(x)?0:ss(x)?1:bb(x)?2:-1
