@@ -1,4 +1,4 @@
-import f from'node:fs'
+import*as f from'node:fs'
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output',er=x=>x?.e,V={e:'#VALUE!'},N={e:'#NUM!'},D={e:'#DIV/0!'},Q={e:'#REF!'},A={e:'#N/A'},M={e:'#NAME?'},X={e:'#CIRC!'},R=/^\$?([A-Z])\$?(\d{1,3})$/,nn=x=>typeof x==='number',ss=x=>typeof x==='string',bb=x=>typeof x==='boolean',tr=Math.trunc,ab=Math.abs,utc=Date.UTC,fin=isFinite,mn=Math.min,mx=Math.max,ar=Array.isArray;
 const lex=s=>[...s.matchAll(/\s*("(?:[^"]|"")*"|\$?[A-Z]\$?\d{1,3}|\d*\.\d+|\d+|[A-Za-z_]\w*|<=|>=|<>|\S)/g)].map(m=>m[1][0]==='"'?'\0'+m[1].slice(1,-1).replaceAll('""','"'):m[1]).concat('')
 const parse=s=>{let a=lex(s),i=0,d=[],p=()=>a[i],T=()=>a[i++],is=x=>p()==x;
